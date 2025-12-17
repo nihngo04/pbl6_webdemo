@@ -1,0 +1,75 @@
+
+# templates/result.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kết quả dự đoán</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .container { display: flex; gap: 20px; }
+        .block { text-align: center; }
+        img { max-width: 480px; border: 1px solid #ddd; }
+        a.button {
+            display:inline-block;
+            padding:8px 16px;
+            margin-top:16px;
+            border:1px solid #333;
+            text-decoration:none;
+            color:#333;
+            border-radius:4px;
+        }
+
+        .legend {
+            margin-top: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+        }
+        .legend-color {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            border: 1px solid #444;
+            margin-right: 6px;
+        }
+    </style>
+</head>
+<body>
+  <h1>Kết quả dự đoán Oriented RCNN</h1>
+
+  <div class="container">
+    <div class="block">
+      <h3>Ảnh gốc</h3>
+      <img src="/{{ input_image_path }}" alt="Input image">
+    </div>
+
+    <div class="block">
+      <h3>Ảnh sau khi dự đoán</h3>
+      <img src="/{{ output_image_path }}" alt="Output image">
+
+      {% if legend_items %}
+      <div class="legend">
+        {% for item in legend_items %}
+        <div class="legend-item">
+          <span class="legend-color" style="background-color: {{ item.color }};"></span>
+          <span class="legend-label">{{ item.name_vi }} ({{ item.name_en }})</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <p>
+    <a class="button" href="{{ url_for('index') }}">Quay lại trang upload</a>
+  </p>
+</body>
+</html>

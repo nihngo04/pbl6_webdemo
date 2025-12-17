@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>OCNN DOTA1024 Demo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Oriented RCNN DOTA1024 – Demo</h1>
+
+    <form action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data">
+      <div class="form-group">
+        <label for="file">Chọn ảnh để dự đoán (jpg/png/bmp/tif):</label>
+        <input type="file" name="file" id="file" required>
+      </div>
+      <button type="submit">Dự đoán</button>
+    </form>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="messages">
+          {% for msg in messages %}
+            <li>{{ msg }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% if orig_image_url and pred_image_url %}
+    <div class="results">
+      <div class="image-block">
+        <h2>Ảnh gốc</h2>
+        <img src="{{ orig_image_url }}" alt="Original image">
+      </div>
+      <div class="image-block">
+        <h2>Kết quả (detections)</h2>
+        <img src="{{ pred_image_url }}" alt="Predicted image">
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>

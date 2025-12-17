@@ -1,0 +1,34 @@
+# # ---- PyTorch 1.13.0 + CUDA 11.7 (tương thích mmcv-full 1.7.x) ----
+# --extra-index-url https://download.pytorch.org/whl/cu117
+
+# torch==1.13.0+cu117
+# torchvision==0.14.0+cu117
+
+# # ---- Core libs cho app ----
+# numpy==1.24.4
+# opencv-python==4.10.0.84
+# Pillow==10.3.0
+# matplotlib==3.8.4
+
+# Flask==3.0.3
+# gunicorn==22.0.0
+# python-dotenv==1.0.1
+
+# --- PyTorch CPU ---
+torch==1.13.0
+torchvision==0.14.0
+
+# --- OpenMMLab stack (khớp với mmrotate 0.3.4) ---
+mmcv-full==1.7.2
+mmdet==2.28.2
+mmrotate==0.3.4
+
+# --- Web ---
+Flask==3.0.3
+Werkzeug==3.1.4
+gunicorn==22.0.0
+python-dotenv==1.0.1
+
+# --- Utils inference ---
+numpy==1.24.4
+opencv-python==4.10.0.84
